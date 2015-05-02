@@ -1,7 +1,5 @@
 # Comment
 
-**使っていないルーティングは消すこと。**
-
 ## View
 
 ### edit.html.erb
@@ -43,9 +41,3 @@ onlyじゃなくてexceptのほうがいいねー
 ### set_commentメソッド
 - https://github.com/goisesan/blog_app/blob/master/app/controllers/comments_controller.rb#l52
 set_commentなのに、articleもとってきている？
-
-
-
-
-
-
