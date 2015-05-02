@@ -50,3 +50,79 @@ DRYに
 - https://github.com/goisesan/blog_app/blob/master/app/controllers/users_controller.rb#l12
 これも命名。11行目との差を明確にしてほしい
 
+# article
+
+## Controller
+
+### index
+
+### show
+- https://github.com/goisesan/blog_app/blob/master/app/controllers/articles_controller.rb#l10
+@commentsって全てのコメント一覧が見れるような名前な気がする。
+
+これは
+```ruby
+Comment.where(article_id: @article.id)
+```
+でもいける。
+
+### create
+
+- https://github.com/goisesan/blog_app/blob/master/app/controllers/articles_controller.rb#l21-24
+youtube.comが三回も出てるから、定数にしたほうがいいとおもう
+
+- https://github.com/goisesan/blog_app/blob/master/app/controllers/articles_controller.rb#l26-l30
+- https://github.com/goisesan/blog_app/blob/master/app/controllers/articles_controller.rb#l35-39
+ココ全く同じならDRYに書けるよね。
+
+- https://github.com/goisesan/blog_app/blob/master/app/controllers/articles_controller.rb#l33
+これいるの？
+
+### update
+
+- https://github.com/goisesan/blog_app/blob/master/app/controllers/articles_controller.rb#l50
+ココ以外もだけど、redirect toしたらflashいれたほうがいいね。どういう状態になったかわからないとユーザーは不安になるよね。
+
+### destroy
+- https://github.com/goisesan/blog_app/blob/master/app/controllers/articles_controller.rb#l58-62
+コメントアウト消す
+
+### favorite
+- https://github.com/goisesan/blog_app/blob/master/app/controllers/articles_controller.rb#l67
+インスタンス変数の必要ある？
+これやりたいことって、
+
+```
+{
+  user_id: 1,
+  article_id: 2
+}
+```
+みたいなことだよね。
+あと命名分かりにくい。セーブしてるのはuser_idとarticle_idだけだよね。
+他のインスタンス変数も見てると、アクション名とインスタンス変数一緒にしてるの多くない？たまたまかな？
+
+### favorites
+- https://github.com/goisesan/blog_app/blob/master/app/controllers/articles_controller.rb#l75
+これは何順で並んでるのかな？orderしなくていいか客員。 80行目も同様
+てか、favoritesなのに、current_user.idで指定してるけど命名変じゃない？
+
+### my_favorites
+
+- https://github.com/goisesan/blog_app/blob/master/app/controllers/articles_controller.rb#l79
+params[:format]？
+
+- https://github.com/goisesan/blog_app/blob/master/app/controllers/articles_controller.rb#l80
+こっちが、favoritesアクションじゃない？my_favoritesって自分(=current_user)のお気に入りした記事が見たいってことだよね。
+
+### favorite_destroy
+
+- https://github.com/goisesan/blog_app/blob/master/app/controllers/articles_controller.rb#l83
+英語でいう、V Oの順番がいいな。なんとなくわかるけど
+
+- https://github.com/goisesan/blog_app/blob/master/app/controllers/articles_controller.rb#l85
+ここかなり言われてなかった？なおそう。grepなりagして漏れないかチェックしよう
+
+### my_articles
+- https://github.com/goisesan/blog_app/blob/master/app/controllers/articles_controller.rb#l92
+命名。どういうarticleがインスタンス変数にはいってるか考えて命名つけてみて
