@@ -16,6 +16,9 @@ aとは？(L4)
 - https://github.com/goisesan/blog_app/blob/master/app/views/users/show.html.erb#L11
 昨日のLINEの内容のところ
 
+- https://github.com/goisesan/blog_app/blob/master/app/views/users/show.html.erb#L11&l21
+11と21はDRYにできる
+
 - https://github.com/goisesan/blog_app/blob/master/app/views/users/show.html.erb#L22
 - https://github.com/goisesan/blog_app/blob/master/app/views/users/show.html.erb#L25-L38
 
